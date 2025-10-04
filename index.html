@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Pro Camera</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="camera-container">
+        <!-- Video Preview -->
+        <video id="video" autoplay playsinline></video>
+        <canvas id="canvas" style="display: none;"></canvas>
+        
+        <!-- Top Controls -->
+        <div class="top-controls">
+            <button id="flashBtn" class="control-btn" title="Flash">
+                <i class="fas fa-bolt"></i>
+            </button>
+            <button id="switchCameraBtn" class="control-btn" title="Switch Camera">
+                <i class="fas fa-sync-alt"></i>
+            </button>
+            <button id="settingsBtn" class="control-btn" title="Settings">
+                <i class="fas fa-cog"></i>
+            </button>
+        </div>
+
+        <!-- Circular Adjustment Controls -->
+        <div class="circular-controls" id="circularControls">
+            <div class="controls-panel">
+                <div class="panel-header">
+                    <h3>Adjustments</h3>
+                    <button id="closeControls" class="close-btn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="controls-content">
+                    <!-- Exposure -->
+                    <div class="control-item">
+                        <div class="control-header">
+                            <i class="fas fa-sun"></i>
+                            <label for="exposure">Exposure</label>
+                            <span class="value-display" id="exposureValue">0</span>
+                        </div>
+                        <input type="range" id="exposure" min="-100" max="100" value="0" step="1">
+                    </div>
+
+                    <!-- Brightness -->
+                    <div class="control-item">
+                        <div class="control-header">
+                            <i class="fas fa-lightbulb"></i>
+                            <label for="brightness">Brightness</label>
+                            <span class="value-display" id="brightnessValue">100</span>
+                        </div>
+                        <input type="range" id="brightness" min="0" max="200" value="100" step="1">
+                    </div>
+
+                    <!-- Contrast -->
+                    <div class="control-item">
+                        <div class="control-header">
+                            <i class="fas fa-adjust"></i>
+                            <label for="contrast">Contrast</label>
+                            <span class="value-display" id="contrastValue">100</span>
+                        </div>
+                        <input type="range" id="contrast" min="0" max="200" value="100" step="1">
+                    </div>
+
+                    <!-- Sharpness -->
+                    <div class="control-item">
+                        <div class="control-header">
+                            <i class="fas fa-crosshairs"></i>
+                            <label for="sharpness">Sharpness</label>
+                            <span class="value-display" id="sharpnessValue">0</span>
+                        </div>
+                        <input type="range" id="sharpness" min="0" max="100" value="0" step="1">
+                    </div>
+
+                    <!-- Shadows -->
+                    <div class="control-item">
+                        <div class="control-header">
+                            <i class="fas fa-moon"></i>
+                            <label for="shadows">Shadows</label>
+                            <span class="value-display" id="shadowsValue">0</span>
+                        </div>
+                        <input type="range" id="shadows" min="-100" max="100" value="0" step="1">
+                    </div>
+
+                    <!-- Highlights -->
+                    <div class="control-item">
+                        <div class="control-header">
+                            <i class="fas fa-star"></i>
+                            <label for="highlights">Highlights</label>
+                            <span class="value-display" id="highlightsValue">0</span>
+                        </div>
+                        <input type="range" id="highlights" min="-100" max="100" value="0" step="1">
+                    </div>
+
+                    <!-- Saturation -->
+                    <div class="control-item">
+                        <div class="control-header">
+                            <i class="fas fa-palette"></i>
+                            <label for="saturation">Saturation</label>
+                            <span class="value-display" id="saturationValue">100</span>
+                        </div>
+                        <input type="range" id="saturation" min="0" max="200" value="100" step="1">
+                    </div>
+
+                    <!-- Vignette -->
+                    <div class="control-item">
+                        <div class="control-header">
+                            <i class="fas fa-circle"></i>
+                            <label for="vignette">Vignette</label>
+                            <span class="value-display" id="vignetteValue">0</span>
+                        </div>
+                        <input type="range" id="vignette" min="0" max="100" value="0" step="1">
+                    </div>
+
+                    <!-- Definition/Clarity -->
+                    <div class="control-item">
+                        <div class="control-header">
+                            <i class="fas fa-eye"></i>
+                            <label for="clarity">Definition</label>
+                            <span class="value-display" id="clarityValue">0</span>
+                        </div>
+                        <input type="range" id="clarity" min="-100" max="100" value="0" step="1">
+                    </div>
+
+                    <!-- Temperature -->
+                    <div class="control-item">
+                        <div class="control-header">
+                            <i class="fas fa-thermometer-half"></i>
+                            <label for="temperature">Temperature</label>
+                            <span class="value-display" id="temperatureValue">0</span>
+                        </div>
+                        <input type="range" id="temperature" min="-100" max="100" value="0" step="1">
+                    </div>
+
+                    <!-- Tint -->
+                    <div class="control-item">
+                        <div class="control-header">
+                            <i class="fas fa-tint"></i>
+                            <label for="tint">Tint</label>
+                            <span class="value-display" id="tintValue">0</span>
+                        </div>
+                        <input type="range" id="tint" min="-100" max="100" value="0" step="1">
+                    </div>
+
+                    <!-- Blur -->
+                    <div class="control-item">
+                        <div class="control-header">
+                            <i class="fas fa-water"></i>
+                            <label for="blur">Blur</label>
+                            <span class="value-display" id="blurValue">0</span>
+                        </div>
+                        <input type="range" id="blur" min="0" max="20" value="0" step="0.5">
+                    </div>
+
+                    <!-- Hue Rotation (Color Correction) -->
+                    <div class="control-item">
+                        <div class="control-header">
+                            <i class="fas fa-redo"></i>
+                            <label for="hue">Color Shift</label>
+                            <span class="value-display" id="hueValue">0</span>
+                        </div>
+                        <input type="range" id="hue" min="0" max="360" value="0" step="1">
+                    </div>
+
+                    <!-- Shutter Speed Simulation -->
+                    <div class="control-item">
+                        <div class="control-header">
+                            <i class="fas fa-clock"></i>
+                            <label for="shutter">Shutter Speed</label>
+                            <span class="value-display" id="shutterValue">1/60</span>
+                        </div>
+                        <input type="range" id="shutter" min="1" max="10" value="5" step="1">
+                    </div>
+
+                    <!-- Reset Button -->
+                    <button id="resetBtn" class="reset-btn">
+                        <i class="fas fa-undo"></i> Reset All
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Controls -->
+        <div class="bottom-controls">
+            <button id="galleryBtn" class="gallery-btn">
+                <i class="fas fa-images"></i>
+            </button>
+            
+            <button id="adjustBtn" class="adjust-btn" title="Adjustments">
+                <div class="circular-frame">
+                    <i class="fas fa-sliders-h"></i>
+                </div>
+            </button>
+
+            <button id="captureBtn" class="capture-btn">
+                <div class="capture-outer">
+                    <div class="capture-inner"></div>
+                </div>
+            </button>
+
+            <button id="videoBtn" class="video-btn">
+                <i class="fas fa-video"></i>
+            </button>
+
+            <button id="moreBtn" class="more-btn">
+                <i class="fas fa-ellipsis-h"></i>
+            </button>
+        </div>
+
+        <!-- Gallery Preview -->
+        <div class="gallery-preview" id="galleryPreview">
+            <div class="gallery-header">
+                <h3>Gallery</h3>
+                <button id="closeGallery" class="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="gallery-grid" id="galleryGrid">
+                <p class="no-photos">No photos yet</p>
+            </div>
+        </div>
+
+        <!-- Photo Preview Modal -->
+        <div class="photo-modal" id="photoModal">
+            <div class="modal-header">
+                <button id="closeModal" class="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <img id="modalImage" src="" alt="Preview">
+            <div class="modal-actions">
+                <button id="downloadBtn" class="modal-btn">
+                    <i class="fas fa-download"></i> Download
+                </button>
+                <button id="shareBtn" class="modal-btn">
+                    <i class="fas fa-share"></i> Share
+                </button>
+                <button id="deleteBtn" class="modal-btn delete">
+                    <i class="fas fa-trash"></i> Delete
+                </button>
+            </div>
+        </div>
+
+        <!-- Loading Indicator -->
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Initializing Camera...</p>
+        </div>
+
+        <!-- Permission Prompt -->
+        <div class="permission-prompt" id="permissionPrompt">
+            <i class="fas fa-camera"></i>
+            <h2>Camera Access Required</h2>
+            <p>Please allow camera access to use this app</p>
+            <button id="requestPermission" class="permission-btn">Enable Camera</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
